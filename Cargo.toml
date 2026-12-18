@@ -59,3 +59,8 @@ cc = "1.13.0"
 # fast dependencies (Argon2, PPMd, LZMA).
 [profile.dev.package."*"]
 opt-level = 3
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"

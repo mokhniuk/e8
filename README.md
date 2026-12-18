@@ -4,7 +4,21 @@ Solid, deduplicating, content-aware archiver in Rust. Packs files, folders, syml
 permissions and mtimes; verifies every file with BLAKE3 on extract. Command: `e8`. Own format: `.e8`
 (recognised by its first bytes, not by the file name).
 
-## Build
+## Install
+
+macOS (Apple Silicon or Intel) and Linux (x86_64 or arm64):
+
+```bash
+brew install mokhniuk/tap/e8
+```
+
+or
+
+```bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mokhniuk/e8/releases/latest/download/e8-installer.sh | sh
+```
+
+Or download an archive from [Releases](https://github.com/mokhniuk/e8/releases). To build from source:
 
 ```bash
 cargo build --release   # binary: target/release/e8
@@ -189,7 +203,7 @@ Results: [bench/results.md](bench/results.md). Short version: against 7-Zip, `de
 
 ## Third-party code
 
-`vendor/lzma-sdk/`: LZMA SDK 25.01 by Igor Pavlov, public domain. `build.rs` compiles `MtCoder.c`, `MtDec.c`, `7zStream.c`,
+`vendor/lzma-sdk/`: LZMA SDK 25.01 by Igor Pavlov, public domain. Licences of all bundled libraries: `THIRD-PARTY-LICENSES.html` in every download (made with `cargo about generate about.hbs -o THIRD-PARTY-LICENSES.html`). `build.rs` compiles `MtCoder.c`, `MtDec.c`, `7zStream.c`,
 which the `lzma-sdk-sys` crate leaves out.
 
 ## Limits / next steps
